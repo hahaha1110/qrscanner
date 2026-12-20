@@ -2,11 +2,17 @@
 
 화면에 보이는 QR 코드를 캡처해서 해당 주소를 브라우저로 바로 여는 Windows용 프로그램입니다.
 
-## 실행
+같은 기능을 C#과 Java 두 가지로 구현했습니다. 둘 중 하나만 쓰면 됩니다.
 
-`QrSnip.exe`를 더블클릭하면 됩니다. 파일 하나로 동작하므로 이 파일만 다른 곳에 복사해도 됩니다.
+| | C# 버전 | Java 버전 |
+|---|---|---|
+| 폴더 | `C#` | `Java` |
+| 실행 | `QrSnip.exe` 더블클릭 | `run.bat` 또는 `QrSnip.jar` 더블클릭 |
+| 필요한 것 | 64비트 Windows 10/11, .NET Framework 4.8 (최신 Windows에 기본 포함) | Windows 10/11, Java 8 이상 |
 
-- 64비트 Windows 10/11, .NET Framework 4.8 (최신 Windows 10/11에는 기본 포함)
+- `QrSnip.exe`와 `QrSnip.jar`는 각각 파일 하나로 동작하므로 그 파일만 다른 곳에 복사해도 됩니다.
+- 두 버전은 같은 단축키를 쓰므로, 동시에 켜면 나중에 켠 쪽의 단축키가 동작하지 않습니다.
+- Java 버전도 Windows 전용입니다. 전역 단축키와 창 선택에 Windows 기능을 사용합니다.
 
 ## 사용 방법
 
@@ -37,15 +43,32 @@
 
 ## 직접 빌드하기
 
-실행 중인 프로그램을 닫고 `build.bat`을 실행하면 `QrSnip.exe`가 새로 만들어집니다. Windows에 내장된 C# 컴파일러를 사용하므로 따로 설치할 것이 없습니다.
+실행 중인 프로그램을 닫고 각 폴더의 `build.bat`을 실행하면 됩니다.
+
+### C#
+
+Windows에 내장된 C# 컴파일러를 사용하므로 따로 설치할 것이 없습니다.
 
 | 파일 | 설명 |
 |---|---|
-| `src\QrSnip.cs` | 전체 소스 코드 |
-| `src\app.manifest` | 고해상도(DPI) 등 실행 설정 |
-| `lib\zxing.dll` | QR 인식 라이브러리 (EXE 안에 내장됨) |
-| `build.bat` | 빌드 스크립트 |
+| `C#\src\QrSnip.cs` | 전체 소스 코드 |
+| `C#\src\app.manifest` | 고해상도(DPI) 등 실행 설정 |
+| `C#\lib\zxing.dll` | QR 인식 라이브러리 (EXE 안에 내장됨) |
+
+### Java
+
+JDK 9 이상이 필요합니다. 만들어진 JAR는 Java 8에서도 실행됩니다.
+
+| 파일 | 설명 |
+|---|---|
+| `Java\src\qrsnip\Main.java` | 시작 지점, 중복 실행 방지 |
+| `Java\src\qrsnip\MainFrame.java` | 메인 창과 다섯 가지 모드 |
+| `Java\src\qrsnip\Overlay.java` | 범위 지정과 창 선택 화면 |
+| `Java\src\qrsnip\QrDecoder.java` | QR 인식과 웹 주소 판별 |
+| `Java\src\qrsnip\WinApi.java` | 전역 단축키, 창 목록 등 Windows 기능 |
+| `Java\lib\*.jar` | 사용한 라이브러리 (JAR 안에 내장됨) |
 
 ## 사용한 라이브러리
 
-- [ZXing.Net](https://github.com/micjahn/ZXing.Net) 0.16.9 (Apache License 2.0)
+- C#: [ZXing.Net](https://github.com/micjahn/ZXing.Net) 0.16.9 (Apache License 2.0)
+- Java: [ZXing](https://github.com/zxing/zxing) 3.6.0 (Apache License 2.0), [JNA](https://github.com/java-native-access/jna) 5.19.1 (Apache License 2.0 또는 LGPL 2.1 이상)
